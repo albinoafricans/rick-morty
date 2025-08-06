@@ -3,7 +3,7 @@ const urlAPI = "https://rickandmortyapi.com/api"
 
 // Captura de elementos do HTML
 const txtCharacterId = document.getElementById('txtCaracterId');
-const imgCharacter = document.getElementById('imgCaracter')
+const imgCharacter = document.getElementById('imgCaractere')
 const btnGo = document.getElementById('btnGo');
 const preContentView = document.getElementById('preContentView');
 
@@ -31,6 +31,8 @@ const consultaCharacterById = (value) => {
 // Manipulação DOM :
 // Populamos o elemento <pre> : preContentView
 // Informamos que é um função assincrona, esperando a função consultaCharacterById retornar valores
+// Mostramos todo o retorno no elemento <pre> utilizando a função JSON.stringify() para 'ajeitarmos' a formatação
+// Capturando o valor da URL da imagem para popular o elemento img : imgCharacter
 btnGo.addEventListener('click', async (event) => {
 
      event.preventDefault();
@@ -38,5 +40,7 @@ btnGo.addEventListener('click', async (event) => {
     const result = await consultaCharacterById(txtCharacterId.value);
 
     preContentView.textContent = `${JSON.stringify(result, undefined, 2)}`;
+
+    imgCharacter.src = `${result.image}`;
 
 });
