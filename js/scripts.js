@@ -19,10 +19,16 @@ const consultCharacterById = (value) => {
         return result;
     }
 
-consultCharacterById(3);
+// consultCharacterById(3);
 
 
-// Adicionando um listener ao botao através de um evento: click 
-btnGo.addEventListener('click', () => {
+// Adicionando um listener ao botão através de um evento: click 
+// Manipulação DOM
+// utilizamos o preventDefault, capturando o evento, dessa maneira não será realizado o refresh da página
+btnGo.addEventListener('click', (event) => {
+
+    event.preventDefault();
+
+    const result = consultCharacterById(txtCharacterId.value);
 
 });
