@@ -95,4 +95,13 @@ exemplos:
 https://rickandmortyapi.com/
 [CONSUMO DE API COM FETCH, THEN E ASYNC AWAIT EM JAVASCRIPT - RICK AND MORTY API - PARTE 1](https://www.youtube.com/watch?v=NJzNc8-KqQI)
 
+[FILTRANDO INFORMAÇÕES DE UMA API - RICK AND MORTY API - PARTE 2](https://www.youtube.com/watch?v=15jdTShGU-A&list=TLPQMDYwODIwMjXExnge8RolIw&index=1)
+
 https://appwrk.com/resolving-favicon-ico-404-errors
+
+
+- javascript videos
+
+https://www.youtube.com/watch?v=N0jvupDifD0
+
+https://www.youtube.com/watch?v=GO58aJ0pPiw&list=PLylCwvNCtoakcoKsxUXufGFfGVrXLYkpr

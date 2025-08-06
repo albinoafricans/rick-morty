@@ -35,12 +35,9 @@ const consultaCharacterById = (value) => {
 // Capturando o valor da URL da imagem para popular o elemento img : imgCharacter
 btnGo.addEventListener('click', async (event) => {
 
-     event.preventDefault();
-
+    event.preventDefault();
     const result = await consultaCharacterById(txtCharacterId.value);
-
     preContentView.textContent = `${JSON.stringify(result, undefined, 2)}`;
-
     imgCharacter.src = `${result.image}`;
 
 });
