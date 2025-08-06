@@ -7,11 +7,15 @@ const imgCharacter = document.getElementById('imgCaracter')
 const btnGo = document.getElementById('btnGo');
 const preContentView = document.getElementById('preContentView');
 
-// Consulta Character via Id 
+// Consulta Characteres via Id
+// executamos a função fetch, retornando uma Promisse em result
+// convertemos o retorno (response) da promisse do fetch em json() que também é uma Promisse
+// entao, após o processamento da função json(), retornará à variável : data
+// Após os processamentos assincronos das Pomisses (fetch e json), retornamos : result
 const consultCharacterById = (value) => {
-    const result = fetch(`${urlAPI}/character/${value}`)  // executando função fetch retornando uma Promisse em result
-        .then((response) => response.json())  // convertendo o retorno (response) da promisse da função fetch em json(), também uma Promisse
-        .then((data) => {  // entao, apos o processamento colocar na variável data 
+    const result = fetch(`${urlAPI}/character/${value}`)  
+        .then((response) => response.json())  
+        .then((data) => {  
             console.log(data)
             return data;
         });
@@ -22,9 +26,10 @@ const consultCharacterById = (value) => {
 // consultCharacterById(3);
 
 
-// Adicionando um listener ao botão através de um evento: click 
-// Manipulação DOM
-// utilizamos o preventDefault, capturando o evento, dessa maneira não será realizado o refresh da página
+// Adicionamos um listener ao elemento button : btnGo, através de um evento: click, no caso
+// Utilizamos o preventDefault, capturando assim o evento, dessa maneira não será realizado o refresh da página
+// Manipulação DOM :
+// Populamos o elemento <pre> : preContentView
 btnGo.addEventListener('click', (event) => {
 
     event.preventDefault();
