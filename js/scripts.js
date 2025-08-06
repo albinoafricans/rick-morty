@@ -12,7 +12,7 @@ const preContentView = document.getElementById('preContentView');
 // convertemos o retorno (response) da promisse do fetch em json() que também é uma Promisse
 // entao, após o processamento da função json(), retornará à variável : data
 // Após os processamentos assincronos das Pomisses (fetch e json), retornamos : result
-const consultCharacterById = (value) => {
+const consultaCharacterById = (value) => {
     const result = fetch(`${urlAPI}/character/${value}`)  
         .then((response) => response.json())  
         .then((data) => {  
@@ -23,17 +23,20 @@ const consultCharacterById = (value) => {
         return result;
     }
 
-// consultCharacterById(3);
+ //consultaCharacterById(3);
 
 
 // Adicionamos um listener ao elemento button : btnGo, através de um evento: click, no caso
 // Utilizamos o preventDefault, capturando assim o evento, dessa maneira não será realizado o refresh da página
 // Manipulação DOM :
 // Populamos o elemento <pre> : preContentView
-btnGo.addEventListener('click', (event) => {
+// Informamos que é um função assincrona, esperando a função consultaCharacterById retornar valores
+btnGo.addEventListener('click', async (event) => {
 
-    event.preventDefault();
+     event.preventDefault();
 
-    const result = consultCharacterById(txtCharacterId.value);
+    const result = await consultaCharacterById(txtCharacterId.value);
+
+    preContentView.textContent = `${JSON.stringify(result, undefined, 2)}`;
 
 });
